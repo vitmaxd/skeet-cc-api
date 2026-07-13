@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - skeet.cc</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .register-box {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 10px;
+            border-top: 4px solid #ff6400;
+            width: 400px;
+        }
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #00c864;
+            margin-bottom: 10px;
+        }
+        .hint {
+            text-align: center;
+            color: #969696;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #2a2a2a;
+            border: none;
+            color: white;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #00c864;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        button:hover { background: #00a854; }
+        .btn-cancel {
+            background: #3a3a3a;
+        }
+        .flash {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .flash.error { background: #dc3545; }
+        .flash.success { background: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="register-box">
+        <div class="logo">skeet.cc</div>
+        <div class="hint">Fill in all fields to register</div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="email" name="email" placeholder="Email (optional)">
+            <input type="text" name="invite_code" placeholder="Invite Code *" required>
+            <button type="submit">Register</button>
+            <button type="button" class="btn-cancel" onclick="window.location.href='{{ url_for('login') }}'">Cancel</button>
+        </form>
+    </div>
+</body>
+</html>

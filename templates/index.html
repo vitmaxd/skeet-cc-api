@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>skeet.cc - Game Optimizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: #141414;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ff6400;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00c864;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #00c864;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #00c864;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #969696;
+            margin-bottom: 40px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #00c864;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #00a854;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #00c864;
+        }
+        
+        .feature-card h3 {
+            color: #00c864;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #969696;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">skeet.cc</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <h1>Optimize Your Gaming Experience</h1>
+        <p>Reduce latency, boost FPS, and dominate in Dead by Daylight</p>
+        <a href="{{ url_for('register') }}" class="btn">Get Invite Code</a>
+    </section>
+    
+    <section class="features">
+        <div class="feature-card">
+            <h3>🚀 UDP Optimization</h3>
+            <p>Optimize network routes specifically for UDP game traffic</p>
+        </div>
+        <div class="feature-card">
+            <h3>⚡ FPS Boost</h3>
+            <p>Maximize your frame rate with system optimizations</p>
+        </div>
+        <div class="feature-card">
+            <h3>🌐 Server Selection</h3>
+            <p>Connect to the best servers with lowest ping</p>
+        </div>
+    </section>
+</body>
+</html>
